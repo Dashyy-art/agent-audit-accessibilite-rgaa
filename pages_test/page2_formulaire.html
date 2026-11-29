@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- ERREUR VOLONTAIRE (html-has-lang) : pas d'attribut lang sur <html> -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Créer un compte</title>
+  <style>
+    body { font-family: sans-serif; background: #ffffff; color: #222222; margin: 2rem; }
+    .champ { margin-bottom: 1rem; }
+    /* ERREUR VOLONTAIRE : texte blanc sur bleu très pâle (ratio ~1.7:1) */
+    .btn-pale { background: #a8d4ff; color: #ffffff; border: none; padding: 0.5rem 1rem; }
+    /* CORRECT : texte blanc sur bleu foncé (ratio ~8:1) */
+    .btn-fonce { background: #0b4f8a; color: #ffffff; border: none; padding: 0.5rem 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Créer un compte</h1>
+
+    <form action="/inscription" method="post">
+      <!-- CORRECT : étiquette reliée par for/id -->
+      <div class="champ">
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom">
+      </div>
+
+      <!-- CORRECT : champ imbriqué dans son label -->
+      <div class="champ">
+        <label>Ville <input type="text" id="ville" name="ville"></label>
+      </div>
+
+      <!-- ERREURS VOLONTAIRES (label) : texte visible à côté, mais aucun lien programmatique.
+           Pas de placeholder ni de title : axe les accepterait comme nom accessible. -->
+      <div class="champ">
+        <span>Nom</span>
+        <input type="text" id="nom" name="nom">
+      </div>
+      <div class="champ">
+        <span>E-mail</span>
+        <input type="email" id="email" name="email">
+      </div>
+      <div class="champ">
+        <span>Mot de passe</span>
+        <input type="password" id="mot-de-passe" name="mot-de-passe">
+      </div>
+
+      <!-- CORRECT : bouton bien contrasté -->
+      <button type="reset" id="btn-effacer" class="btn-fonce">Effacer</button>
+      <!-- ERREUR VOLONTAIRE (color-contrast) -->
+      <button type="submit" id="btn-inscription" class="btn-pale">S'inscrire</button>
+    </form>
+  </main>
+</body>
+</html>

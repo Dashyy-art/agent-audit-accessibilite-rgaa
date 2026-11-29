@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Sac à dos Randonnée 30L - Boutique Plein Air</title>
+  <style>
+    body { font-family: sans-serif; background: #ffffff; color: #222222; margin: 2rem; }
+    .vignettes img { width: 80px; height: 80px; }
+    .prix { font-size: 1.5rem; font-weight: bold; color: #222222; }
+    /* ERREUR VOLONTAIRE : gris très clair sur blanc (ratio ~1.6:1, minimum requis 4.5:1) */
+    .prix-barre { color: #cccccc; text-decoration: line-through; }
+    /* CORRECT : gris foncé sur blanc (ratio ~7:1) */
+    .description { color: #555555; }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- CORRECT : lien-icône avec un nom accessible (aria-label) -->
+    <a href="/" id="lien-accueil" aria-label="Accueil">
+      <svg width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+    </a>
+
+    <!-- ERREUR VOLONTAIRE (link-name) : lien-icône sans aucun texte ni aria-label -->
+    <a href="/panier" id="lien-panier">
+      <svg width="24" height="24" aria-hidden="true"><rect x="2" y="6" width="20" height="14"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <h1>Sac à dos Randonnée 30L</h1>
+
+    <!-- ERREUR VOLONTAIRE (image-alt) : image informative sans attribut alt -->
+    <img id="photo-principale" src="images/sac-face.jpg" width="400" height="400">
+
+    <div class="vignettes">
+      <!-- CORRECT : image informative avec un alt descriptif -->
+      <img id="vignette-1" src="images/sac-dos.jpg" alt="Sac vu de dos, bretelles rembourrées">
+      <!-- ERREUR VOLONTAIRE (image-alt) : vignette sans alt -->
+      <img id="vignette-2" src="images/sac-cote.jpg">
+      <!-- CORRECT : image décorative avec alt vide (ignorée par les lecteurs d'écran) -->
+      <img id="separateur" src="images/vague.png" alt="">
+    </div>
+
+    <p>
+      <span class="prix">49,90 €</span>
+      <!-- ERREUR VOLONTAIRE (color-contrast) -->
+      <span id="prix-barre" class="prix-barre">69,90 €</span>
+    </p>
+
+    <p class="description">
+      Sac léger et résistant, idéal pour les randonnées à la journée.
+      Poche à eau intégrée et dos ventilé.
+    </p>
+
+    <!-- CORRECT : lien avec un texte explicite -->
+    <a href="/guide-des-tailles" id="lien-guide">Consulter le guide des tailles</a>
+  </main>
+</body>
+</html>
