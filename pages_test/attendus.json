@@ -1,0 +1,20 @@
+{
+  "page1_boutique.html": [
+    {"regle": "image-alt", "cible": "#photo-principale"},
+    {"regle": "image-alt", "cible": "#vignette-2"},
+    {"regle": "color-contrast", "cible": "#prix-barre"},
+    {"regle": "link-name", "cible": "#lien-panier"}
+  ],
+  "page2_formulaire.html": [
+    {"regle": "html-has-lang", "cible": "html"},
+    {"regle": "label", "cible": "#nom"},
+    {"regle": "label", "cible": "#email"},
+    {"regle": "label", "cible": "#mot-de-passe"},
+    {"regle": "color-contrast", "cible": "#btn-inscription"}
+  ],
+  "page3_piege.html": [
+    {"regle": "image-alt", "cible": "#logo"},
+    {"regle": "label", "cible": "#newsletter"},
+    {"regle": "link-name", "cible": "#lien-partage"}
+  ]
+}
