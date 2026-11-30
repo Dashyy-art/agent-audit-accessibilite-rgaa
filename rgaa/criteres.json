@@ -1,0 +1,61 @@
+[
+  {
+    "regle_axe": "image-alt",
+    "critere": "1.1",
+    "titre": "Chaque image porteuse d'information a-t-elle une alternative textuelle ?",
+    "pourquoi": "Un lecteur d'écran ne peut pas décrire une image sans alternative...",
+    "comment_corriger": [
+      "Image informative : alt décrivant l'information, pas l'apparence",
+      "Image décorative : alt vide (alt=\"\")"
+    ],
+    "exemple_correct": "<img src=\"chaussure.jpg\" alt=\"Basket blanche, semelle orange, vue de profil\">",
+    "gravite_par_defaut": "elevee"
+  },
+  {
+    "regle_axe": "color-contrast",
+    "critere": "3.2",
+    "titre": "Le contraste entre le texte et l'arrière-plan est-il suffisant ?",
+    "pourquoi": "Un contraste insuffisant peut rendre le texte illisible pour les personnes ayant une déficience visuelle.",
+    "comment_corriger": [
+      "Augmenter le contraste entre le texte et l'arrière-plan",
+      "Utiliser des couleurs qui respectent les ratios de contraste recommandés"
+    ],
+    "exemple_correct": "<p style=\"color: #000000; background-color: #FFFFFF;\">Texte avec un bon contraste</p>",
+    "gravite_par_defaut": "moyenne"
+  },
+  {
+    "regle_axe": "label",
+    "critere": "11.1",
+    "titre": "Chaque élément de formulaire a-t-il un label associé ?",
+    "pourquoi": "Les labels permettent aux utilisateurs de comprendre la fonction des champs de formulaire.",
+    "comment_corriger": [
+      "Ajouter un label descriptif pour chaque champ de formulaire",
+      "Utiliser l'attribut 'for' pour associer le label au champ"
+    ],
+    "exemple_correct": "<label for=\"email\">Adresse e-mail :</label><input type=\"email\" id=\"email\" name=\"email\">",
+    "gravite_par_defaut": "elevee"
+  },
+  {
+    "regle_axe": "html-has-lang",
+    "critere": "8.3",
+    "titre": "La langue principale de la page est-elle déclarée dans l'élément <html> ?",
+    "pourquoi": "Déclarer la langue principale permet aux lecteurs d'écran de prononcer correctement le texte.",
+    "comment_corriger": [
+      "Ajouter l'attribut 'lang' à l'élément <html> avec la valeur appropriée (ex: 'fr' pour le français)"
+    ],
+    "exemple_correct": "<html lang=\"fr\"> ... </html>",
+    "gravite_par_defaut": "moyenne"
+  },
+  {
+    "regle_axe": "link-name",
+    "critere": "6.2",
+    "titre": "Chaque lien a-t-il un nom accessible et descriptif ?",
+    "pourquoi": "Les noms de liens descriptifs aident les utilisateurs à comprendre la destination ou l'action du lien.",
+    "comment_corriger": [
+      "Utiliser un texte de lien clair et descriptif",
+      "Éviter les liens vagues comme 'cliquez ici' ou 'en savoir plus'"
+    ],
+    "exemple_correct": "<a href=\"produit.html\">Voir les détails du produit</a>",
+    "gravite_par_defaut": "moyenne"
+  }
+]
