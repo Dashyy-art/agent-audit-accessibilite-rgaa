@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="titre desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="titre">Fonctionnement de l'agent d'audit d'accessibilité</title>
+  <desc id="desc">Quatre étapes : auditer (code, Playwright et axe-core), interpreter (LLM, explication et correctif), valider (humain, pause et décision oui ou non), rapporter (code, rapport Markdown). Si l'audit ne trouve aucun problème, l'agent passe directement au rapport.</desc>
+
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <!-- Fond (lisible aussi en thème sombre) -->
+  <rect x="1" y="1" width="958" height="358" rx="16" fill="#fbfaf7" stroke="#e5e1d8"/>
+
+  <!-- Raccourci : aucun problème, rapport direct -->
+  <path d="M120 88 C 120 28, 840 28, 840 88" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#fleche)"/>
+  <rect x="415" y="33" width="130" height="24" rx="12" fill="#fbfaf7"/>
+  <text x="480" y="50" text-anchor="middle" font-size="13" fill="#4b5563" font-style="italic">aucun problème ?</text>
+
+  <!-- Flèches principales -->
+  <g stroke="#4b5563" stroke-width="2.5" marker-end="url(#fleche)">
+    <line x1="207" y1="185" x2="270" y2="185"/>
+    <line x1="447" y1="185" x2="510" y2="185"/>
+    <line x1="687" y1="185" x2="750" y2="185"/>
+  </g>
+  <g font-size="12" fill="#4b5563" text-anchor="middle">
+    <text x="240" y="174">problèmes</text>
+    <text x="480" y="174">correctifs</text>
+    <text x="720" y="174">décisions</text>
+  </g>
+
+  <!-- 1. auditer (code) -->
+  <g>
+    <rect x="35" y="90" width="170" height="200" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="85" y="102" width="70" height="22" rx="11" fill="#1d4ed8"/>
+    <text x="120" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">CODE</text>
+    <rect x="92" y="136" width="40" height="52" rx="4" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <g stroke="#93c5fd" stroke-width="3" stroke-linecap="round">
+      <line x1="100" y1="148" x2="124" y2="148"/>
+      <line x1="100" y1="158" x2="118" y2="158"/>
+      <line x1="100" y1="168" x2="112" y2="168"/>
+    </g>
+    <circle cx="137" cy="176" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+    <line x1="146" y1="185" x2="157" y2="196" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+    <text x="120" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">auditer</text>
+    <text x="120" y="254" text-anchor="middle" font-size="12" fill="#374151">Playwright + axe-core</text>
+    <text x="120" y="270" text-anchor="middle" font-size="12" fill="#374151">+ fiches RGAA</text>
+  </g>
+
+  <!-- 2. interpreter (LLM) -->
+  <g>
+    <rect x="275" y="90" width="170" height="200" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+    <rect x="325" y="102" width="70" height="22" rx="11" fill="#6d28d9"/>
+    <text x="360" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">LLM</text>
+    <path d="M335 138 H385 Q395 138 395 148 V172 Q395 182 385 182 H358 L344 196 L346 182 H335 Q325 182 325 172 V148 Q325 138 335 138 Z" fill="#fff" stroke="#6d28d9" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="#6d28d9">
+      <circle cx="346" cy="160" r="4"/>
+      <circle cx="360" cy="160" r="4"/>
+      <circle cx="374" cy="160" r="4"/>
+    </g>
+    <text x="360" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">interpreter</text>
+    <text x="360" y="254" text-anchor="middle" font-size="12" fill="#374151">explique l'impact,</text>
+    <text x="360" y="270" text-anchor="middle" font-size="12" fill="#374151">propose un correctif</text>
+  </g>
+
+  <!-- 3. valider (humain) -->
+  <g>
+    <rect x="515" y="90" width="170" height="200" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+    <rect x="560" y="102" width="80" height="22" rx="11" fill="#c2410c"/>
+    <text x="600" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">HUMAIN</text>
+    <circle cx="583" cy="150" r="11" fill="#fff" stroke="#c2410c" stroke-width="2.5"/>
+    <path d="M563 194 Q563 168 583 168 Q603 168 603 194 Z" fill="#fff" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="626" cy="152" r="11" fill="#15803d"/>
+    <path d="M620 152 L624 157 L632 147" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="626" cy="182" r="11" fill="#b91c1c"/>
+    <g stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+      <line x1="621" y1="177" x2="631" y2="187"/>
+      <line x1="631" y1="177" x2="621" y2="187"/>
+    </g>
+    <text x="600" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">valider</text>
+    <text x="600" y="254" text-anchor="middle" font-size="12" fill="#374151">pause : interrupt()</text>
+    <text x="600" y="270" text-anchor="middle" font-size="12" fill="#374151">o / n par correctif</text>
+  </g>
+
+  <!-- 4. rapporter (code) -->
+  <g>
+    <rect x="755" y="90" width="170" height="200" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="805" y="102" width="70" height="22" rx="11" fill="#1d4ed8"/>
+    <text x="840" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">CODE</text>
+    <rect x="818" y="136" width="44" height="58" rx="4" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M825 150 L828 153 L833 147" stroke="#15803d"/>
+      <path d="M825 165 L828 168 L833 162" stroke="#15803d"/>
+      <path d="M826 177 L832 183 M832 177 L826 183" stroke="#b91c1c"/>
+    </g>
+    <g stroke="#93c5fd" stroke-width="3" stroke-linecap="round">
+      <line x1="839" y1="150" x2="854" y2="150"/>
+      <line x1="839" y1="165" x2="854" y2="165"/>
+      <line x1="839" y1="180" x2="850" y2="180"/>
+    </g>
+    <text x="840" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">rapporter</text>
+    <text x="840" y="254" text-anchor="middle" font-size="12" fill="#374151">rapport Markdown</text>
+    <text x="840" y="270" text-anchor="middle" font-size="12" fill="#374151">avant / après, décision</text>
+  </g>
+
+  <!-- Devise -->
+  <text x="480" y="328" text-anchor="middle" font-size="15" fill="#1f2937">
+    <tspan font-weight="700" fill="#1d4ed8">L'outil détecte</tspan>
+    <tspan fill="#9ca3af"> · </tspan>
+    <tspan font-weight="700" fill="#6d28d9">le LLM explique</tspan>
+    <tspan fill="#9ca3af"> · </tspan>
+    <tspan font-weight="700" fill="#c2410c">l'humain décide</tspan>
+  </text>
+</svg>
